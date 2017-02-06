@@ -1,6 +1,6 @@
 The following skeleton code shows how gizmo behaviors usually work:
 
-```
+```C++
 Context& ctx = GetContext();
 const AppData& appData = ctx.getAppData();
 Ray ray(appData.m_cursorRayOrigin, appData.m_cursorRayDirection);
