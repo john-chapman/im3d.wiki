@@ -9,17 +9,17 @@ Im3d supports rendering the following primitive types:
 - triangles 
 - triangle strips
 
-Rendering generally follows the pattern of OpenGL immediate mode; vertices are added to a primitive between calls to `Begin*()` and `End()` functions, as follows:
+Rendering generally follows the pattern of OpenGL immediate mode. Vertices are added to a primitive between calls to `Begin*()` and `End()` functions, as follows:
 
 ```C++
 Im3d::BeginPoints()         // start primitive
-	Im3d::Vertex(x, y, z);  // declare a vertex
-Im3d::End();                // end primitive
+	Im3d::Vertex(x, y, z);  // declare vertices
+Im3d::End();                // end current primitive
 ```
 
 The application must make a valid number of calls to `Vertex()` between `Begin*()` and `End()` for the specified primitive type. For example, lines require at least 2 vertices, and the total number of vertices must be a multiple of 2. Triangles require at least 3 vertices, and the total number must be a multiple of 3.
 
-__Note that there are several overloads of `Vertex()`, see im3d.h for details.__
+__Note that there are several overloads of `Vertex()`, see [im3d.h](https://github.com/john-chapman/im3d/blob/master/im3d.h) for details.__
 
 ### Matrix Stack
 As with OpenGL immediate mode, Im3d supports a matrix stack. All incoming vertices are multiplied by the top of the matrix stack:
@@ -67,10 +67,9 @@ In this case the stack is unaffected.
 
 The alpha draw state is a separate property which multiplies the alpha from the color draw state. 
 
-
 ### Sorting
 
-Sorting is a per-primitive draw state (i.e. cannot be changed between calls to `Begin*()`/`End()`. When sorting is enabled, primitives are sorted back-to-front before being sent to the application for rendering. Sorting is performed relative to `AppData::m_viewOrigin` (specified by the application).
+Sorting is a per-primitive draw state; it cannot be changed between a `Begin*()`/`End()` block. When sorting is enabled, primitives are sorted back-to-front before being sent to the application for rendering. Sorting is performed relative to `AppData::m_viewOrigin` (specified by the application).
 
 When sorting is disabled, triangles are drawn first followed by lines and then points. Within each primitive type the order is determined by the order in which the application called the associated `Begin*()` function.
 
@@ -78,7 +77,7 @@ __Note that sorting is potentially performance-heavy.__
 
 ### `PushDrawState()`/`PopDrawState()`
 
-All draw states can be pushed/popped at once via `PushDrawState()`/`PopDrawState()`.
+All draw states can be pushed/popped simultaneously via `PushDrawState()`/`PopDrawState()`.
 
 ## High Order Shapes
 
