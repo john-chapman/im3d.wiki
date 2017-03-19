@@ -12,14 +12,14 @@ Im3d supports rendering the following primitive types:
 Rendering generally follows the pattern of OpenGL immediate mode. Vertices are added to a primitive between calls to `Begin*()` and `End()` functions, as follows:
 
 ```C++
-Im3d::BeginPoints()         // start primitive
+Im3d::BeginPoints()             // start primitive
 	Im3d::Vertex(x, y, z);  // declare vertices
-Im3d::End();                // end current primitive
+Im3d::End();                    // end current primitive
 ```
 
 The application must make a valid number of calls to `Vertex()` between `Begin*()` and `End()` for the specified primitive type. For example, lines require at least 2 vertices, and the total number of vertices must be a multiple of 2. Triangles require at least 3 vertices, and the total number must be a multiple of 3.
 
-__Note that there are several overloads of `Vertex()`, see [im3d.h](https://github.com/john-chapman/im3d/blob/master/im3d.h) for details.__
+_Note that there are several overloads of `Vertex()`, see [im3d.h](https://github.com/john-chapman/im3d/blob/master/im3d.h) for details._
 
 ### Matrix Stack
 As with OpenGL immediate mode, Im3d supports a matrix stack. All incoming vertices are multiplied by the top of the matrix stack:
