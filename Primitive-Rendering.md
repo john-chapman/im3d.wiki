@@ -12,7 +12,7 @@ Im3d supports rendering the following primitive types:
 Rendering generally follows the pattern of OpenGL immediate mode. Vertices are added to a primitive between calls to `Begin*()` and `End()` functions, as follows:
 
 ```C++
-Im3d::BeginPoints()             // start primitive
+Im3d::BeginPoints();            // start primitive
 	Im3d::Vertex(x, y, z);  // declare vertices
 Im3d::End();                    // end current primitive
 ```
@@ -25,14 +25,14 @@ _Note that there are several overloads of `Vertex()`, see [im3d.h](https://githu
 As with OpenGL immediate mode, Im3d supports a matrix stack. All incoming vertices are multiplied by the top of the matrix stack:
 
 ```C++
-Im3d::PushMatrix(worldMatrix)
+Im3d::PushMatrix(worldMatrix);
 	Im3d::BeginPoints();
 		Im3d::Vertex(x, y, z);
 	Im3d::End();
 Im3d::PopMatrix();
 ```
 
-__Note that Im3d diverges from OpenGL immediate mode in that there is no concept of a projection/model-view matrix. In fact, because of the requirement for VR support, it is expected that applications will only specify vertices in world space and perform the view-projection transform at draw time (usually in the shader).__
+_Note that there is no concept of a view/projection matrix. In fact, because of the requirement for VR support, it is expected that applications will only specify vertices in world space and perform the view-projection transform at draw time (usually in the shader)._
 
 
 ### Draw State
@@ -65,7 +65,7 @@ In this case the stack is unaffected.
 
 ### Alpha
 
-The alpha draw state is a separate property which multiplies the alpha from the color draw state. 
+The alpha draw state multiplies color draw state's alpha.
 
 ### Sorting
 
@@ -73,7 +73,7 @@ Sorting is a per-primitive draw state; it cannot be changed between a `Begin*()`
 
 When sorting is disabled, triangles are drawn first followed by lines and then points. Within each primitive type the order is determined by the order in which the application called the associated `Begin*()` function.
 
-__Note that sorting is potentially performance-heavy.__
+_Note that sorting is potentially a performance bottleneck._
 
 ### `PushDrawState()`/`PopDrawState()`
 
