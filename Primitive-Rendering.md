@@ -67,20 +67,25 @@ In this case the stack is unaffected.
 
 The alpha draw state multiplies color draw state's alpha.
 
+```C++
+Im3d::BeginPoints();
+	Im3d::SetColor(Im3d::Color_Red);
+	Im3d::Vertex(x, y, z); // draw a red point
+	Im3d::SetAlpha(0.1f);  // modify alpha draw state
+	Im3d::Vertex(x, y, z); // draw a red point with alpha = 0.1
+Im3d::EndPoints();
+```
+
 ### Sorting
 
-Sorting is a per-primitive draw state; it cannot be changed between a `Begin*()`/`End()` block. When sorting is enabled, primitives are sorted back-to-front before being sent to the application for rendering. Sorting is performed relative to `AppData::m_viewOrigin` (specified by the application).
+Sorting is a per-primitive draw state; it cannot be changed between calls to `Begin*()`/`End()`. When sorting is enabled, primitives are sorted back-to-front before being sent to the application for rendering. Sorting is performed relative to `AppData::m_viewOrigin` (specified by the application).
 
 When sorting is disabled, triangles are drawn first followed by lines and then points. Within each primitive type the order is determined by the order in which the application called the associated `Begin*()` function.
 
 _Note that sorting is potentially a performance bottleneck._
 
-### `PushDrawState()`/`PopDrawState()`
-
-All draw states can be pushed/popped simultaneously via `PushDrawState()`/`PopDrawState()`.
-
 ## High Order Shapes
 
 Im3d provides a number of helpers for drawing high order shapes - quads, circles, boxes, spheres, etc. These have the form `Draw*()` for wireframe shapes, and `Draw*Filled()` for solid shapes.
 
-Some shape functions have a `_detail` argument which controls e.g. the subdivision of circles/spheres. If this argument is set to -1 Im3d will select a level of detail based on the distance to `AppData::m_viewOrigin`.
+Some shape functions have a `_detail` argument which controls the level of detail, e.g. the subdivision of circles/spheres. If this argument is set to -1 Im3d will select a level of detail based on the distance to `AppData::m_viewOrigin`.
