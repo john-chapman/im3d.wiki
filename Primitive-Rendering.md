@@ -19,7 +19,7 @@ End();                    // end current primitive
 
 The application must make a valid number of calls to `Vertex()` between `Begin*()` and `End()` for the specified primitive type. For example, lines require at least 2 vertices, and the total number of vertices must be a multiple of 2. Triangles require at least 3 vertices, and the total number must be a multiple of 3.
 
-_Note that there are several overloads of `Vertex()`, see [im3d.h](https://github.com/john-chapman/im3d/blob/master/im3d.h) for details._
+_Note that there are several convenient overloads of `Vertex()`, see [im3d.h](https://github.com/john-chapman/im3d/blob/master/im3d.h) for details._
 
 ### Matrix Stack
 As with OpenGL immediate mode, Im3d supports a matrix stack. All incoming vertices are multiplied by the top of the matrix stack:
@@ -40,7 +40,7 @@ _Note that there is no concept of a view/projection matrix. In fact, because of 
 Draw state controls most aspects of primitive rendering. Each draw state has its own stack:
 
 ```C++
-PushColor(Color(1.0f, 0.0f, 0.0f, 1.0f)); // RGBA color
+PushColor(Color(1.0f, 0.0f, 0.0f, 1.0f)); // RGBA
 PushSize(4.0f); // radius/thickness for points/lines (pixels)
 	BeginPoints();
 		Vertex(x, y, z);
@@ -49,15 +49,15 @@ PopSize();
 PopColor();
 ```
 
-Because vertex color/size properties may vary frequently, overloads of the `Vertex()` function allow setting the draw state directly:
+Because vertex color/size may vary frequently, overloads of the `Vertex()` function allow setting the draw state directly:
 
 ```C++
 BeginPoints();
 	Vertex(
-		x, y, z,        // position
-		4.0f            // size
-		Color_Red // color
-		);
+	  x, y, z,  // position
+	  4.0f      // size
+	  Color_Red // color
+	  );
 EndPoints();
 ```
 
@@ -82,11 +82,11 @@ Sorting is a per-primitive draw state; it cannot be changed between calls to `Be
 
 When sorting is disabled, triangles are drawn first followed by lines and then points. Within each primitive type the order is determined by the order in which the application called the associated `Begin*()` function.
 
-_Note that sorting is potentially a performance bottleneck._
+_Note that per-primitive sorting is potentially a performance bottleneck._
 
 ### Layers
 
-See [Layers](https://github.com/john-chapman/im3d/wiki/Layers).
+Layers permit the application to group primitives. See [Layers](https://github.com/john-chapman/im3d/wiki/Layers).
 
 ## High Order Shapes
 
