@@ -4,7 +4,7 @@ Layers permit the application to group primitives. Each layer results in a separ
 
 As with other draw state the layer ID is controlled by a stack:
 
-```
+```C++
 PushLayerId(MakeId("Foo"));
 	// primitives drawn here belong to layer "Foo"
 PopLayerId();
@@ -20,7 +20,7 @@ PopLayerId();
 
 Layers can be used to achieve simple, coarse-grained sorting. Layers are drawn in the order which the application declares them, hence layers may be pre-declared to define a layer ordering as follows:
 
-```
+```C++
 // set the layer order
 PushLayerId(MakeId("First"));  PopLayerId();
 PushLayerId(MakeId("Second")); PopLayerId();
@@ -35,7 +35,7 @@ PushLayerId(MakeId("Second"));
 
 Within the application-defined draw callback, the current layer may be used as follows:
 
-```
+```C++
 void Im3d_Draw(const DrawList& _drawList)
 {
 	if (_drawList.m_layerId == MakeId("Foo")) {
