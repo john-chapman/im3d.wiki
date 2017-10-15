@@ -4,9 +4,9 @@ The following skeleton code shows how gizmo behaviors usually work:
 Context& ctx = GetContext();
 const AppData& appData = ctx.getAppData();
 Ray ray(appData.m_cursorRayOrigin, appData.m_cursorRayDirection);
-float tr;
-bool intersects = // intersect ray with the gizmo primitive and get tr
-Vec3 intersection = ray.m_origin + ray.m_direction * tr; // world space intersection
+float intersectionDepth;
+bool intersects = // intersect ray with the gizmo primitive and get intersectionDepth
+Vec3 intersection = ray.m_origin + ray.m_direction * intersectionDepth; // world space intersection
 
 if (gizmoId == ctx.getActiveId()) {  // gizmo is active
 	if (ctx.isKeyDown(Action_Select)) {
@@ -24,12 +24,11 @@ if (gizmoId == ctx.getActiveId()) {  // gizmo is active
 		}
 	} else {
 	 // return to a cold state
-		resetId();
+		ctx.resetId();
 	}
 	
 } else {  // gimo is cold
-	float depth = Length2(intersection - appData.m_viewOrigin); // required to handle occlusion
-	ctx.makeHot(gizmoId, depth, intersects);
+	ctx.makeHot(gizmoId, intersectionDepth, intersects);
 }
 
 ```
