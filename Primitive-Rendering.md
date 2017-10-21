@@ -42,9 +42,9 @@ Draw state controls most aspects of primitive rendering. Each draw state has its
 ```C++
 PushColor(Color(1.0f, 0.0f, 0.0f, 1.0f)); // RGBA
 PushSize(4.0f); // radius/thickness for points/lines (pixels)
-	BeginPoints();
-		Vertex(x, y, z);
-	End();
+BeginPoints();
+	Vertex(x, y, z);
+End();
 PopSize();
 PopColor();
 ```
@@ -61,7 +61,7 @@ BeginPoints();
 EndPoints();
 ```
 
-In this case the stack is unaffected. 
+In this case the size and color are written directly to the vertex data and the state stacks are unaffected. 
 
 ### Alpha
 
@@ -78,9 +78,11 @@ EndPoints();
 
 ### Sorting
 
-Sorting is a per-primitive draw state; it cannot be changed between calls to `Begin*()`/`End()`. When sorting is enabled, primitives are sorted back-to-front before being sent to the application for rendering. Sorting is performed relative to `AppData::m_viewOrigin` (specified by the application).
+When sorting is enabled, primitives are sorted back-to-front before being sent to the application for rendering. Sorting is performed relative to `AppData::m_viewOrigin` (specified by the application).
 
 When sorting is disabled, triangles are drawn first followed by lines and then points. Within each primitive type the order is determined by the order in which the application called the associated `Begin*()` function.
+
+Sorting is a per-primitive draw state (it cannot be changed between calls to `Begin*()`/`End()`).
 
 _Note that per-primitive sorting is potentially a performance bottleneck._
 
