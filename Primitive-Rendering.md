@@ -92,4 +92,6 @@ Layers permit the application to group primitives. See [Layers](https://github.c
 
 Im3d provides a number of helpers for drawing high order shapes - quads, circles, boxes, spheres, etc. These have the form `Draw*()` for wireframe shapes, and `Draw*Filled()` for solid shapes.
 
-Some shape functions have a `_detail` argument which controls the level of detail, e.g. the subdivision of circles/spheres. If this argument is set to -1 Im3d will select a level of detail based on the distance to `AppData::m_viewOrigin`.
+Of particular interest are `DrawPoint()` and `DrawLine()`. These are shortcuts for the common case of drawing a single point or line, avoiding the need to call `Begin*()` and `End()`.
+
+Some shape functions have a `_detail` argument which controls the level of detail, e.g. the subdivision of circles/spheres. If this argument is set to -1 Im3d will select a level of detail based on the distance to `AppData::m_viewOrigin` (for perspective projections).
