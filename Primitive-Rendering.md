@@ -1,5 +1,3 @@
-## Primitive Rendering
-
 Im3d supports rendering the following primitive types:
 
 - points
