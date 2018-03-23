@@ -1,4 +1,4 @@
-The following skeleton code shows how gizmo behaviors usually work:
+The following skeleton code shows how gizmo behaviors typically work:
 
 ```C++
 Context& ctx = GetContext();
@@ -26,7 +26,7 @@ if (gizmoId == ctx.getActiveId()) {  // gizmo is active
 	 // return to a cold state
 		ctx.resetId();
 	}
-	
+
 } else {  // gimo is cold
 	ctx.makeHot(gizmoId, intersectionDepth, intersects);
 }

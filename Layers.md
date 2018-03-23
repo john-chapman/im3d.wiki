@@ -1,18 +1,19 @@
-Layers permit the application to group primitives. Each layer results in a separate call to the draw callback, which gives the application opportunity to modify the draw state on a per-layer basis.
+Layers permit the application to group primitives. Each layer results in a separate set of calls to the draw callback, which gives the application opportunity to modify the draw state on a per-layer basis.
 
-As with other draw state the layer ID is controlled by a stack:
+As with other draw state, the layer ID is controlled by a stack:
 
 ```C++
-PushLayerId(MakeId("Foo"));
+PushLayerId("Foo");
 	// primitives drawn here belong to layer "Foo"
 PopLayerId();
 
 // primitives drawn here belong to the default layer (ID 0)
 
-PushLayerId(MakeId("Foo"));
+PushLayerId("Foo");
 	// passing the same ID again draws to the same layer
 PopLayerId();
 ```
+_Note that `PushLayerId(const char*)` is equivalent to `PushLayer(MakeId(const char*))`._
 
 ### Sorting
 
@@ -20,12 +21,12 @@ Layers can be used to achieve simple, coarse-grained sorting. Layers are drawn i
 
 ```C++
 // set the layer order
-PushLayerId(MakeId("First"));  PopLayerId();
-PushLayerId(MakeId("Second")); PopLayerId();
-PushLayerId(MakeId("Third"));  PopLayerId();
-	
-// draw to layers in any order
-PushLayerId(MakeId("Second"));
+PushLayerId("First");  PopLayerId();
+PushLayerId("Second"); PopLayerId();
+PushLayerId("Third");  PopLayerId();
+
+// draw to layers in any order - the declaration order is preserved
+PushLayerId("Second");
 	// ...
 ```
 
