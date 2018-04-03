@@ -5,5 +5,5 @@ The main API documentation is found in [im3d.h](https://github.com/john-chapman/
 - [Config](https://github.com/john-chapman/im3d/wiki/Config)
 - [Primitive Rendering](https://github.com/john-chapman/im3d/wiki/Primitive-Rendering)
 - [Layers](https://github.com/john-chapman/im3d/wiki/Layers)
-- [Multiple Contexts](https://github.com/john-chapman/im3d/wiki/Mulitple-Contexts)
+- [Multiple Contexts](https://github.com/john-chapman/im3d/wiki/Multiple-Contexts)
 - [Culling](https://github.com/john-chapman/im3d/wiki/Culling)
