@@ -1,4 +1,4 @@
-Layers permit the application to group primitives. Each layer results in a separate set of calls to the draw callback, which gives the application opportunity to modify the draw state on a per-layer basis.
+Layers allow the application to group primitives. Each layer results in a separate set of calls to the draw callback, which gives the application opportunity to modify the draw state on a per-layer basis.
 
 As with other draw state, the layer ID is controlled by a stack:
 
