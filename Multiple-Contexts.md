@@ -15,16 +15,16 @@ The runtime order of operations for a per-thread context is the same as in a sin
 
 A common pattern to avoid over-synchronizing is to combine the merge and reset operations:
 ```C++
-	synchronize();
-	auto& mainCtx = Im3d::GetContext();
-	for (perThreadCtx : perThreadCtxList) {
-		Im3d::MergeContexts(mainCtx, perThreadCtx); // merge perThreadCtx -> mainCtx
+synchronize();
+auto& mainCtx = Im3d::GetContext();
+for (perThreadCtx : perThreadCtxList) {
+	Im3d::MergeContexts(mainCtx, perThreadCtx); // merge perThreadCtx -> mainCtx
 
-		perThreadCtx.getAppData() = mainCtx.getAppData();
-		perThreadCtx.reset();
-	}
-	unsynchronize();
+	perThreadCtx.getAppData() = mainCtx.getAppData();
+	perThreadCtx.reset();
+}
+unsynchronize();
 
-	Im3d::Draw(); // draw the merged context
+Im3d::Draw(); // draw the merged context
 ```
 See [examples/MultiContext](https://github.com/john-chapman/im3d/tree/master/examples/MultiContext).
