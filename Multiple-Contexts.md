@@ -17,7 +17,7 @@ A common pattern to avoid over-synchronizing is to combine the merge and reset o
 ```C++
 synchronize();
 auto& mainCtx = Im3d::GetContext();
-for (perThreadCtx : perThreadCtxList) {
+for (auto& perThreadCtx : perThreadCtxList) {
 	Im3d::MergeContexts(mainCtx, perThreadCtx); // merge perThreadCtx -> mainCtx
 
 	perThreadCtx.getAppData() = mainCtx.getAppData();
